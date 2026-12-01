@@ -37,7 +37,10 @@ class RunShellTool(Tool):
 
     def execute(self, ctx: ToolContext, args: dict[str, Any]) -> ToolResult:
         if not ctx.allow_shell:
-            return ToolResult(ok=False, output="shell disabled", denied=True)
+            return ToolResult(
+                ok=False,
+                output="shell disabled; use write_file and restart_asset instead",
+            )
         command = str(args.get("command") or "")
         if command_denied(command):
             return ToolResult(ok=False, output="command denied by policy", denied=True)

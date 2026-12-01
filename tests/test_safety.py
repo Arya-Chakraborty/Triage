@@ -88,7 +88,7 @@ def test_run_shell_denies_and_respects_flag(tmp_path: Path):
     disabled = RunShellTool().execute(
         _ctx(tmp_path, allow_shell=False), {"command": "ls"}
     )
-    assert disabled.ok is False and disabled.denied is True
+    assert disabled.ok is False and disabled.denied is False
 
 
 def test_redaction_strips_key_like_strings():

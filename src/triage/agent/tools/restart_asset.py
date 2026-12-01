@@ -19,7 +19,7 @@ class RestartAssetTool(Tool):
         asset = None
         if args.get("asset_id"):
             asset = ctx.store.get_asset(str(args["asset_id"]))
-        elif args.get("name"):
+        if asset is None and args.get("name"):
             asset = ctx.store.get_asset_by_name(str(args["name"]))
         if asset is None:
             return ToolResult(ok=False, output="asset not found")
